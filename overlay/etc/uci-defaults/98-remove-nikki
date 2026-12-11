@@ -1,0 +1,10 @@
+#!/bin/sh
+# Remove only the legacy Nikki hooks when keeping configuration on upgrade.
+if [ "$(uci -q get firewall.nikki.path)" = /etc/nikki/scripts/firewall_include.sh ]; then
+    uci -q delete firewall.nikki
+    uci -q commit firewall
+fi
+if [ -f /etc/crontabs/root ]; then
+    sed -i '/#nikki/d' /etc/crontabs/root
+fi
+exit 0
